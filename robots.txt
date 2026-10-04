@@ -1,0 +1,25 @@
+# robots.txt for https://emreotomotiv.site/
+User-agent: *
+Allow: /
+Allow: /assets/
+
+# Block crawler access to spam query parameters (Black Hat SEO protection)
+Disallow: /*?*ref=*
+Disallow: /*?*aff=*
+Disallow: /*?*casino*
+Disallow: /*?*slot*
+Disallow: /*?*bet*
+Disallow: /*?*kumar*
+Disallow: /*?*bahis*
+Disallow: /*?*bonus*
+Disallow: /*?*utm_*
+
+# Block vulnerability scanner requests for common backend paths
+Disallow: /*.php$
+Disallow: /*.env$
+Disallow: /*.git*
+Disallow: /*/wp-*
+Disallow: /*/admin*
+
+# Sitemap location
+Sitemap: https://emreotomotiv.site/sitemap.xml

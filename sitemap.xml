@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    <url>
+        <loc>https://emreotomotiv.site/</loc>
+        <lastmod>2026-10-04</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://emreotomotiv.site/assets/img/why-us.jpg</image:loc>
+            <image:title>Emre Otomotiv Bucak Castrol Yetkili Bayi Servis Alanı</image:title>
+            <image:caption>Emre Otomotiv Burdur Bucak Periyodik Bakım ve Yağ Değişim Merkezi</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://emreotomotiv.site/assets/img/hero-bg.jpg</image:loc>
+            <image:title>Emre Otomotiv Castrol Yetkili Bayi</image:title>
+            <image:caption>Emre Otomotiv Bucak Servis ve Bakım Atölyesi</image:caption>
+        </image:image>
+    </url>
+</urlset>

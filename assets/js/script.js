@@ -1,58 +1,87 @@
 /**
  * Emre Otomotiv - Main Application Script
+ * Hardened for security & Core Web Vitals performance
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // --- Safe Dynamic Year (Replaces document.write) ---
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
+
     // --- Sticky Header & Active Navigation Context ---
     const navbar = document.querySelector('.navbar');
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    // Add scroll event listener
-    window.addEventListener('scroll', () => {
+    let isScrolling = false;
+
+    function handleScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+
         // Sticky Header Effect
-        if (window.scrollY > 50) {
-            navbar.style.padding = '5px 0';
-            navbar.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
-        } else {
-            navbar.style.padding = '0';
-            navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+        if (navbar) {
+            if (scrollY > 50) {
+                navbar.style.padding = '5px 0';
+                navbar.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.padding = '0';
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
         }
 
-        // Active Link Highlighting
+        // Active Link Highlighting (Safe calculation without thrashing)
         let current = '';
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (pageYOffset >= (sectionTop - 150)) {
+            if (scrollY >= (sectionTop - 160)) {
                 current = section.getAttribute('id');
             }
         });
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href').includes(current)) {
-                link.classList.add('active');
-            }
-        });
-    });
+        if (current) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href && href.includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        isScrolling = false;
+    }
+
+    // Passive & throttled scroll listener (prevents layout thrashing & improves INP)
+    window.addEventListener('scroll', () => {
+        if (!isScrolling) {
+            window.requestAnimationFrame(handleScroll);
+            isScrolling = true;
+        }
+    }, { passive: true });
+
+    // Initial check
+    handleScroll();
 
     // --- Mobile Menu Toggle ---
     const mobileToggle = document.querySelector('.mobile-toggle');
     const navList = document.querySelector('.nav-list');
 
-    if (mobileToggle) {
+    if (mobileToggle && navList) {
         mobileToggle.addEventListener('click', () => {
             navList.classList.toggle('show-menu');
 
             // Toggle Icon
             const icon = mobileToggle.querySelector('i');
-            if (navList.classList.contains('show-menu')) {
-                icon.classList.remove('ph-list');
-                icon.classList.add('ph-x');
-            } else {
-                icon.classList.remove('ph-x');
-                icon.classList.add('ph-list');
+            if (icon) {
+                if (navList.classList.contains('show-menu')) {
+                    icon.classList.remove('ph-list');
+                    icon.classList.add('ph-x');
+                } else {
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                }
             }
         });
 
@@ -61,28 +90,48 @@ document.addEventListener('DOMContentLoaded', () => {
             link.addEventListener('click', () => {
                 navList.classList.remove('show-menu');
                 const icon = mobileToggle.querySelector('i');
-                icon.classList.remove('ph-x');
-                icon.classList.add('ph-list');
+                if (icon) {
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                }
             });
         });
     }
 
-    // --- Smooth Scrolling for Anchor Links ---
+    // --- Safe Smooth Scrolling for Anchor Links ---
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                const headerOffset = 80; // Height of sticky navbar
-                const elementPosition = target.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            const href = this.getAttribute('href');
+            if (!href) return;
 
+            // Handle bare '#' (e.g. logo click) - safely scroll to top without DOMException
+            if (href === '#' || href === '#!') {
+                e.preventDefault();
                 window.scrollTo({
-                    top: offsetPosition,
+                    top: 0,
                     behavior: "smooth"
                 });
+                return;
+            }
+
+            // Safe selector lookup
+            try {
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const headerOffset = 80; // Height of sticky navbar
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + (window.scrollY || window.pageYOffset) - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            } catch (err) {
+                // If selector is invalid, fallback to default browser behavior
+                console.warn('Invalid anchor selector:', href);
             }
         });
     });
-
 });
