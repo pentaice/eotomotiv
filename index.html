@@ -287,7 +287,7 @@
     <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 
 <body>
@@ -733,13 +733,33 @@
         <div class="footer-bottom">
             <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <p>&copy; <span id="currentYear">2026</span> Emre Otomotiv. Tüm Hakları Saklıdır.</p>
-                <p style="font-size: 0.85rem; display: flex; gap: 16px; flex-wrap: wrap;">
-                    <a href="gizlilik.html" style="color: rgba(255, 255, 255, 0.6); text-decoration: none;">Gizlilik ve KVKK</a>
-                    <a href="sitemap.xml" target="_blank" rel="noopener" style="color: rgba(255, 255, 255, 0.6); text-decoration: none;">Site Haritası (Sitemap)</a>
+                <p style="font-size: 0.85rem; display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+                    <a href="gizlilik.html" style="color: rgba(255, 255, 255, 0.75); text-decoration: none;">Gizlilik ve KVKK</a>
+                    <button type="button" id="openCookiePrefsBtn" class="footer-pref-btn">Çerez Tercihleri</button>
+                    <a href="sitemap.xml" target="_blank" rel="noopener" style="color: rgba(255, 255, 255, 0.75); text-decoration: none;">Site Haritası (Sitemap)</a>
                 </p>
             </div>
         </div>
     </footer>
+
+    <!-- KVKK Cookie & Google Maps Consent Bar -->
+    <aside class="consent-bar" id="consentBar" role="dialog" aria-label="Çerez ve Harita Tercihleri" aria-live="polite" hidden>
+        <div class="consent-bar-inner">
+            <div class="consent-bar-text">
+                <strong>Çerez ve Harita Tercihiniz</strong>
+                <p>
+                    Sitemiz varsayılan olarak çerezsiz çalışır. Konum bölümündeki etkileşimli
+                    <strong>Google Haritalar</strong> bileşeninin otomatik açılması için Google LLC sunucularına
+                    bağlanılmasına ve üçüncü taraf harita çerezlerine izin verebilir veya reddedebilirsiniz.
+                    <a href="gizlilik.html">KVKK ve Çerez Politikası</a>
+                </p>
+            </div>
+            <div class="consent-bar-actions">
+                <button type="button" class="consent-btn consent-btn-reject" id="consentRejectBtn">Reddet</button>
+                <button type="button" class="consent-btn consent-btn-accept" id="consentAcceptBtn">Kabul Et</button>
+            </div>
+        </div>
+    </aside>
 
     <!-- Floating Action Button (FAB) -->
     <a href="https://wa.me/905412377507" class="fab-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile İletişime Geçin">
@@ -747,7 +767,7 @@
     </a>
 
     <!-- JavaScript -->
-    <script src="assets/js/script.js?v=2"></script>
+    <script src="assets/js/script.js?v=3"></script>
 
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c65f13f9e14f453b8a07a4732e0a4a99"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    <link rel="stylesheet" href="assets/css/style.css?v=5">
 
     <style>
         .legal-page {
@@ -195,6 +195,7 @@
                 <strong>Veri Sorumlusu:</strong> Hüseyin Türel – Emre Otomotiv (Castrol Yetkili Bayi)<br>
                 <strong>Adres:</strong> M. Akif Mah., Adnan Menderes Blv. No:79 81A/81B, 15300 Bucak / Burdur<br>
                 <strong>Telefon:</strong> <a href="tel:+905412377507">+90 541 237 75 07</a><br>
+                <strong>E-posta (KVKK ve İletişim):</strong> <a href="mailto:emreakisik0@gmail.com">emreakisik0@gmail.com</a><br>
                 <strong>İnternet Sitesi:</strong> <a href="https://emreotomotiv.site/">https://emreotomotiv.site</a>
             </p>
 
@@ -232,8 +233,14 @@
                         <tr>
                             <td><strong>Etkileşimli Harita (İsteğe Bağlı)</strong><br>(IP adresi, cihaz/tarayıcı teknik bilgisi)</td>
                             <td>İş yeri konumunun gömülü Google Harita üzerinde görüntülenmesi</td>
-                            <td>Yalnızca kullanıcının <em>"Haritayı Yükle"</em> butonuna tıklamasıyla</td>
-                            <td><strong>KVKK m. 5/1</strong> (ilgili kişinin açık rızası / kendi talebi)</td>
+                            <td>Yalnızca alt çerez çubuğunda <em>"Kabul Et"</em> veya konum kartında <em>"Haritayı Yükle"</em> seçildiğinde</td>
+                            <td><strong>KVKK m. 5/1</strong> (ilgili kişinin açık rızası)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Çerez/Harita Tercih Kaydı</strong><br>(Tarayıcı <code>localStorage</code>: <code>emre_map_consent_v1</code>)</td>
+                            <td>Kabul veya ret tercihinizin hatırlanması ve rıza/ret beyanının korunması</td>
+                            <td>Otomatik yollarla (yalnızca kendi cihazınızda saklanır, sunucuya gönderilmez)</td>
+                            <td><strong>KVKK m. 5/2-ç</strong> (hukuki yükümlülük) ve <strong>m. 5/2-f</strong> (meşru menfaat)</td>
                         </tr>
                         <tr>
                             <td><strong>Telefon ve WhatsApp İletişimleri</strong><br>(Ad-soyad, telefon numarası, araç/bakım ve randevu bilgisi)</td>
@@ -293,11 +300,18 @@
                     <code>localStorage</code> veya reklam kimliği yerleştirmez.
                 </li>
                 <li>
-                    <strong>Google Haritalar (Tıkla-Yükle Koruması):</strong> Gömülü Google Harita bileşeni
-                    KVKK Çerez Uygulamaları Rehberi uyarınca varsayılan olarak engellenmiştir. Siz açıkça
-                    <em>"Haritayı Yükle"</em> butonuna tıklamadığınız sürece Google sunucularına istek gönderilmez
-                    ve cihazınıza Google çerezi bırakılmaz. Haritayı yüklemeyi seçmeniz hâlinde Google LLC kendi
-                    gizlilik ve çerez politikası kapsamında çerez kullanabilir.
+                    <strong>Google Haritalar (Açık Rıza Koruması):</strong> Gömülü Google Harita bileşeni KVKK
+                    Çerez Uygulamaları Rehberi uyarınca varsayılan olarak engellenmiştir. Alt bildirim çubuğunda
+                    <em>"Kabul Et"</em> veya konum bölümünde <em>"Haritayı Yükle"</em> seçeneğine tıklamadığınız
+                    sürece Google sunucularına istek gönderilmez ve cihazınıza Google çerezi bırakılmaz. Haritayı
+                    kabul etmeniz hâlinde Google LLC kendi gizlilik ve çerez politikası kapsamında çerez kullanabilir.
+                    Verdiğiniz tercihi istediğiniz zaman ana sayfanın alt bilgisindeki (<em>footer</em>)
+                    <strong>"Çerez Tercihleri"</strong> bağlantısından değiştirebilir veya geri alabilirsiniz.
+                </li>
+                <li>
+                    <strong>Zorunlu Yerel Tercih Kaydı (<code>emre_map_consent_v1</code>):</strong> Kabul veya ret
+                    seçiminizi hatırlamak için tarayıcınızın yerel depolamasında (<code>localStorage</code>) yalnızca
+                    tercih durumu tutulur; bu bilgi sunucularımıza veya üçüncü taraflara aktarılmaz.
                 </li>
             </ul>
 
@@ -325,12 +339,21 @@
             </ul>
             <p>
                 <strong>Başvuru Yöntemi:</strong> <em>Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ</em>'in
-                5. maddesi uyarınca; ad-soyad, imza, T.C. kimlik numarası (yabancılar için uyruk ve pasaport/kimlik
-                numarası), tebligata esas yerleşim yeri veya iş yeri adresi, varsa bildirime esas e-posta adresi,
-                telefon numarası ve talep konusunu içeren yazılı başvurunuzu <strong>M. Akif Mah., Adnan Menderes Blv.
-                No:79 81A/81B, 15300 Bucak / Burdur</strong> adresimize kimlik teyidi ile <strong>bizzat</strong> veya
-                <strong>noter kanalıyla</strong> iletebilirsiniz.
+                5. maddesi uyarınca; ad-soyad, imza (yazılı başvurularda), T.C. kimlik numarası (yabancılar için uyruk
+                ve pasaport/kimlik numarası), tebligata esas yerleşim yeri veya iş yeri adresi, varsa bildirime esas
+                e-posta adresi, telefon numarası ve talep konusunu içeren başvurunuzu:
             </p>
+            <ul>
+                <li>
+                    <strong>E-posta ile:</strong> <a href="mailto:emreakisik0@gmail.com">emreakisik0@gmail.com</a>
+                    adresine (konu satırına <em>"KVKK Bilgi Talebi"</em> yazarak), veya
+                </li>
+                <li>
+                    <strong>Yazılı olarak:</strong> <strong>M. Akif Mah., Adnan Menderes Blv. No:79 81A/81B, 15300
+                    Bucak / Burdur</strong> adresimize kimlik teyidi ile <strong>bizzat</strong> veya <strong>noter
+                    kanalıyla</strong> iletebilirsiniz.
+                </li>
+            </ul>
             <p>
                 Başvurularınız, talebin niteliğine göre <strong>en kısa sürede ve en geç 30 (otuz) gün içinde
                 ücretsiz</strong> olarak sonuçlandırılır. İşlemin ayrıca bir maliyet gerektirmesi hâlinde Kişisel

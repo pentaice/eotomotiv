@@ -98,31 +98,118 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- KVKK Click-to-Load Google Maps Gate ---
-    const loadMapBtn = document.getElementById('loadMapBtn');
-    const mapConsent = document.getElementById('mapConsent');
+    // --- KVKK Cookie & Google Maps Consent Manager ---
+    const CONSENT_KEY = 'emre_map_consent_v1';
+    const consentBar = document.getElementById('consentBar');
+    const consentAcceptBtn = document.getElementById('consentAcceptBtn');
+    const consentRejectBtn = document.getElementById('consentRejectBtn');
+    const openCookiePrefsBtn = document.getElementById('openCookiePrefsBtn');
+    const mapContainer = document.querySelector('.map-container');
+    const initialMapConsent = document.getElementById('mapConsent');
+    const mapPlaceholderHtml = initialMapConsent ? initialMapConsent.outerHTML : '';
+    const mapEmbedSrc = initialMapConsent ? initialMapConsent.getAttribute('data-map-src') : '';
 
-    if (loadMapBtn && mapConsent) {
-        loadMapBtn.addEventListener('click', () => {
-            const mapSrc = mapConsent.getAttribute('data-map-src');
-            if (!mapSrc) return;
+    function readConsent() {
+        try {
+            return window.localStorage.getItem(CONSENT_KEY);
+        } catch (err) {
+            return null;
+        }
+    }
 
-            const iframe = document.createElement('iframe');
-            iframe.title = 'Emre Otomotiv Bucak Google Harita Konumu';
-            iframe.src = mapSrc;
-            iframe.width = '100%';
-            iframe.height = '400';
-            iframe.style.border = '0';
-            iframe.allowFullscreen = true;
-            iframe.loading = 'eager';
-            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    function saveConsent(value) {
+        try {
+            window.localStorage.setItem(CONSENT_KEY, value);
+        } catch (err) {
+            // Storage may be disabled in private browsing; apply for current session
+        }
+    }
 
-            const container = mapConsent.parentElement;
-            if (container) {
-                container.innerHTML = '';
-                container.appendChild(iframe);
-            }
+    function showConsentBar() {
+        if (!consentBar) return;
+        consentBar.hidden = false;
+        document.body.classList.add('has-consent-bar');
+    }
+
+    function hideConsentBar() {
+        if (!consentBar) return;
+        consentBar.hidden = true;
+        document.body.classList.remove('has-consent-bar');
+    }
+
+    function mountGoogleMap() {
+        if (!mapContainer || !mapEmbedSrc) return;
+        if (mapContainer.querySelector('iframe')) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Emre Otomotiv Bucak Google Harita Konumu';
+        iframe.src = mapEmbedSrc;
+        iframe.width = '100%';
+        iframe.height = '400';
+        iframe.style.border = '0';
+        iframe.allowFullscreen = true;
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+
+        mapContainer.innerHTML = '';
+        mapContainer.appendChild(iframe);
+    }
+
+    function unmountGoogleMap() {
+        if (!mapContainer || !mapPlaceholderHtml) return;
+        if (mapContainer.querySelector('#mapConsent')) return;
+
+        mapContainer.innerHTML = mapPlaceholderHtml;
+        bindInlineMapButton();
+    }
+
+    function applyConsent(choice, persist) {
+        if (persist) {
+            saveConsent(choice);
+        }
+        hideConsentBar();
+
+        if (choice === 'accepted') {
+            mountGoogleMap();
+        } else {
+            unmountGoogleMap();
+        }
+    }
+
+    function bindInlineMapButton() {
+        const loadMapBtn = document.getElementById('loadMapBtn');
+        if (loadMapBtn) {
+            loadMapBtn.addEventListener('click', () => {
+                applyConsent('accepted', true);
+            });
+        }
+    }
+
+    bindInlineMapButton();
+
+    if (consentAcceptBtn) {
+        consentAcceptBtn.addEventListener('click', () => {
+            applyConsent('accepted', true);
         });
+    }
+
+    if (consentRejectBtn) {
+        consentRejectBtn.addEventListener('click', () => {
+            applyConsent('declined', true);
+        });
+    }
+
+    if (openCookiePrefsBtn) {
+        openCookiePrefsBtn.addEventListener('click', () => {
+            showConsentBar();
+        });
+    }
+
+    const storedConsent = readConsent();
+    if (storedConsent === 'accepted') {
+        mountGoogleMap();
+    } else if (storedConsent !== 'declined') {
+        showConsentBar();
     }
 
     // --- Safe Smooth Scrolling for Anchor Links ---

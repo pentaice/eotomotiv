@@ -1249,3 +1249,148 @@ section {
         font-size: 0.93rem;
     }
 }
+
+/* Footer Cookie Preferences Trigger */
+.footer-pref-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: rgba(255, 255, 255, 0.75);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.footer-pref-btn:hover {
+    color: var(--clr-white);
+    text-decoration: underline;
+}
+
+/* KVKK Cookie & Google Maps Consent Bar */
+.consent-bar {
+    position: fixed;
+    left: 20px;
+    right: 104px;
+    bottom: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+    background: rgba(17, 20, 23, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    padding: 18px 22px;
+    z-index: 1050;
+    color: #E2E8F0;
+}
+
+.consent-bar[hidden] {
+    display: none;
+}
+
+.consent-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.consent-bar-text strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    color: var(--clr-white);
+    margin-bottom: 4px;
+}
+
+.consent-bar-text p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #CBD5E1;
+}
+
+.consent-bar-text a {
+    color: #34D399;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.consent-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* Equal visual prominence for Accept & Reject per KVKK Cookie Guide (No dark patterns) */
+.consent-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 118px;
+    padding: 11px 20px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    color: var(--clr-white);
+}
+
+.consent-btn:hover {
+    transform: translateY(-1px);
+}
+
+.consent-btn-reject {
+    background-color: #334155;
+    border: 1.5px solid #64748B;
+}
+
+.consent-btn-reject:hover {
+    background-color: #475569;
+    border-color: #94A3B8;
+}
+
+.consent-btn-accept {
+    background-color: var(--clr-castrol-green);
+    border: 1.5px solid var(--clr-castrol-green);
+}
+
+.consent-btn-accept:hover {
+    background-color: var(--clr-castrol-green-hover);
+    border-color: var(--clr-castrol-green-hover);
+}
+
+@media (max-width: 768px) {
+    .consent-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 16px;
+    }
+
+    .consent-bar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .consent-bar-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .consent-btn {
+        width: 100%;
+        min-width: 0;
+        padding: 11px 12px;
+    }
+
+    body.has-consent-bar .fab-whatsapp {
+        bottom: 196px;
+    }
+}
