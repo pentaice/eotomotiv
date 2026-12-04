@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://emreotomotiv.site/</loc>
-        <lastmod>2026-10-04</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
@@ -19,7 +19,7 @@
     </url>
     <url>
         <loc>https://emreotomotiv.site/gizlilik.html</loc>
-        <lastmod>2026-12-03</lastmod>
+        <lastmod>2026-12-04</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>

@@ -98,6 +98,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- KVKK Click-to-Load Google Maps Gate ---
+    const loadMapBtn = document.getElementById('loadMapBtn');
+    const mapConsent = document.getElementById('mapConsent');
+
+    if (loadMapBtn && mapConsent) {
+        loadMapBtn.addEventListener('click', () => {
+            const mapSrc = mapConsent.getAttribute('data-map-src');
+            if (!mapSrc) return;
+
+            const iframe = document.createElement('iframe');
+            iframe.title = 'Emre Otomotiv Bucak Google Harita Konumu';
+            iframe.src = mapSrc;
+            iframe.width = '100%';
+            iframe.height = '400';
+            iframe.style.border = '0';
+            iframe.allowFullscreen = true;
+            iframe.loading = 'eager';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+
+            const container = mapConsent.parentElement;
+            if (container) {
+                container.innerHTML = '';
+                container.appendChild(iframe);
+            }
+        });
+    }
+
     // --- Safe Smooth Scrolling for Anchor Links ---
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {

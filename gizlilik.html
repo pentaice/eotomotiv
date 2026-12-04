@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gizlilik, KVKK ve Çerez Politikası | Emre Otomotiv Bucak</title>
-    <meta name="description" content="Emre Otomotiv (emreotomotiv.site) 6698 sayılı KVKK aydınlatma metni, üçüncü taraf servisler, Cloudflare Web Analytics ve çerez politikası.">
+    <title>KVKK Aydınlatma Metni, Gizlilik ve Çerez Politikası | Emre Otomotiv Bucak</title>
+    <meta name="description" content="Hüseyin Türel - Emre Otomotiv (emreotomotiv.site) 6698 sayılı KVKK aydınlatma metni, hukuki sebepler, yurt dışı aktarım, çerezsiz kullanım ve başvuru usulü.">
     <meta name="robots" content="index, follow">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -13,18 +13,12 @@
     <link rel="canonical" href="https://emreotomotiv.site/gizlilik.html">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Phosphor Icons (Version Locked) -->
-    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+    <!-- Self-Hosted Fonts & Phosphor Icons (Zero external CDN IP transfer) -->
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
 
     <style>
         .legal-page {
@@ -35,7 +29,7 @@
         }
 
         .legal-card {
-            max-width: 820px;
+            max-width: 860px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.04);
             backdrop-filter: blur(16px);
@@ -63,7 +57,7 @@
 
         .legal-card h1 {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
             color: #FFFFFF;
             margin-bottom: 12px;
         }
@@ -71,15 +65,18 @@
         .legal-meta {
             font-size: 0.9rem;
             color: #94A3B8;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
         }
 
         .legal-card h2 {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--clr-castrol-green, #00994C);
-            margin-top: 32px;
-            margin-bottom: 12px;
+            margin-top: 34px;
+            margin-bottom: 14px;
             padding-bottom: 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -87,7 +84,7 @@
         .legal-card p,
         .legal-card li {
             line-height: 1.75;
-            font-size: 0.98rem;
+            font-size: 0.97rem;
             color: #CBD5E1;
         }
 
@@ -98,6 +95,7 @@
         .legal-card ul {
             padding-left: 20px;
             margin-bottom: 16px;
+            list-style: disc;
         }
 
         .legal-card li {
@@ -110,11 +108,62 @@
 
         .legal-card a {
             color: #34D399;
+            text-decoration: underline;
+        }
+
+        .legal-table-wrap {
+            overflow-x: auto;
+            margin: 18px 0 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+            min-width: 620px;
+        }
+
+        .legal-table th,
+        .legal-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .legal-table th {
+            background: rgba(0, 153, 76, 0.14);
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .legal-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .legal-table td {
+            color: #CBD5E1;
+        }
+
+        .legal-callout {
+            background: rgba(0, 153, 76, 0.1);
+            border-left: 4px solid var(--clr-castrol-green, #00994C);
+            padding: 16px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 18px 0;
+            font-size: 0.94rem;
+            color: #E2E8F0;
+            line-height: 1.7;
         }
 
         @media (max-width: 600px) {
             .legal-card {
-                padding: 28px 20px;
+                padding: 28px 18px;
             }
         }
     </style>
@@ -128,72 +177,164 @@
                 <span>Ana Sayfaya Dön</span>
             </a>
 
-            <h1>Gizlilik, KVKK ve Çerez Politikası</h1>
-            <p class="legal-meta">Veri Sorumlusu: Emre Otomotiv (Bucak / Burdur)</p>
+            <h1>KVKK Aydınlatma Metni, Gizlilik ve Çerez Politikası</h1>
+            <div class="legal-meta">
+                <span><strong>Veri Sorumlusu:</strong> Hüseyin Türel – Emre Otomotiv</span>
+                <span><strong>Son Güncelleme:</strong> 04.12.2026</span>
+            </div>
 
             <p>
-                Bu bilgilendirme metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca
-                <strong>emreotomotiv.site</strong> adresini ziyaret eden kullanıcılarımızı işlenen teknik veriler,
-                kullanılan üçüncü taraf servisler ve hakları konusunda bilgilendirmek amacıyla hazırlanmıştır.
+                Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ile
+                <em>Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ</em>
+                kapsamında, <strong>emreotomotiv.site</strong> adresini ziyaret eden ve telefon/WhatsApp kanalları
+                üzerinden işletmemizle iletişime geçen ilgili kişileri bilgilendirmek amacıyla hazırlanmıştır.
             </p>
 
-            <h2>1. Veri Sorumlusu ve İletişim</h2>
+            <h2>1. Veri Sorumlusunun Kimliği ve İletişim Bilgileri</h2>
             <p>
-                <strong>Unvan:</strong> Emre Otomotiv (Castrol Yetkili Bayi)<br>
-                <strong>Adres:</strong> M. Akif Mah., Adnan Menderes Blv. No:79 81A/81B, Bucak / Burdur<br>
-                <strong>Telefon:</strong> <a href="tel:+905412377507">+90 541 237 75 07</a>
+                <strong>Veri Sorumlusu:</strong> Hüseyin Türel – Emre Otomotiv (Castrol Yetkili Bayi)<br>
+                <strong>Adres:</strong> M. Akif Mah., Adnan Menderes Blv. No:79 81A/81B, 15300 Bucak / Burdur<br>
+                <strong>Telefon:</strong> <a href="tel:+905412377507">+90 541 237 75 07</a><br>
+                <strong>İnternet Sitesi:</strong> <a href="https://emreotomotiv.site/">https://emreotomotiv.site</a>
             </p>
 
-            <h2>2. İşlenen Veriler ve Üçüncü Taraf Hizmetler (Yurt Dışı Aktarım)</h2>
+            <h2>2. İşlenen Kişisel Veriler, İşleme Amaçları, Toplama Yöntemi ve Hukuki Sebepler</h2>
             <p>
-                Sitemizde üyelik veya veri toplayan çevrimiçi bir form bulunmamaktadır. Ancak sitenin çalışması,
-                konum gösterimi ve ziyaret istatistiklerinin ölçülmesi kapsamında aşağıdaki üçüncü taraf
-                sağlayıcıların yurt dışında bulunan sunucularına teknik bağlantı verileri (IP adresi, tarayıcı/cihaz
-                bilgisi vb.) iletilebilmektedir:
+                Web sitemizde üyelik sistemi, çevrimiçi iletişim/randevu formu, ödeme ekranı veya özel nitelikli
+                kişisel veri (sağlık, biyometrik vb.) toplama alanı <strong>bulunmamaktadır</strong>. Yazı tipleri
+                ve ikonlar kendi sunucumuzdan yerel olarak sunulmakta olup Google Fonts veya harici ikon CDN'lerine
+                bağlantı kurulmamaktadır. İşlenen sınırlı veriler aşağıda belirtilmiştir:
+            </p>
+
+            <div class="legal-table-wrap">
+                <table class="legal-table">
+                    <thead>
+                        <tr>
+                            <th>Süreç / Veri Kategorisi</th>
+                            <th>İşleme Amacı</th>
+                            <th>Toplama Yöntemi</th>
+                            <th>KVKK Hukuki Sebebi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Site Erişim ve Güvenlik Kayıtları</strong><br>(IP adresi, tarih/saat, HTTP istek ve tarayıcı bilgisi)</td>
+                            <td>Web sitesinin teknik olarak sunulması, bilgi güvenliğinin sağlanması ve kötüye kullanımın önlenmesi</td>
+                            <td>Otomatik yollarla (web barındırma sunucusu)</td>
+                            <td><strong>KVKK m. 5/2-f</strong> (veri sorumlusunun meşru menfaati) ve <strong>m. 5/2-ç</strong> (hukuki yükümlülük)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Çerezsiz Ziyaret İstatistiği</strong><br>(IP bağlantısı üzerinden çerezsiz sayfa görüntüleme ve hız metriği)</td>
+                            <td>Ziyaretçi trafiğinin ve sayfa performansının kullanıcı profili oluşturmadan ölçülmesi</td>
+                            <td>Otomatik yollarla (Cloudflare Web Analytics betiği)</td>
+                            <td><strong>KVKK m. 5/2-f</strong> (hizmet kalitesini geliştirme yönündeki meşru menfaat)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Etkileşimli Harita (İsteğe Bağlı)</strong><br>(IP adresi, cihaz/tarayıcı teknik bilgisi)</td>
+                            <td>İş yeri konumunun gömülü Google Harita üzerinde görüntülenmesi</td>
+                            <td>Yalnızca kullanıcının <em>"Haritayı Yükle"</em> butonuna tıklamasıyla</td>
+                            <td><strong>KVKK m. 5/1</strong> (ilgili kişinin açık rızası / kendi talebi)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Telefon ve WhatsApp İletişimleri</strong><br>(Ad-soyad, telefon numarası, araç/bakım ve randevu bilgisi)</td>
+                            <td>Soruların yanıtlanması, fiyat/parça bilgisi verilmesi, randevu oluşturulması ve oto servis hizmetinin ifası</td>
+                            <td>Kısmen otomatik / otomatik olmayan yollarla (telefon araması veya WhatsApp mesajı)</td>
+                            <td><strong>KVKK m. 5/2-c</strong> (sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması) ve <strong>m. 5/2-f</strong> (talep/iletişim yönetimi)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>3. Kişisel Verilerin Aktarılması ve Yurt Dışı Hizmet Sağlayıcılar (KVKK m. 8 &amp; m. 9)</h2>
+            <p>
+                Kişisel verileriniz reklam, profilleme veya ticari pazarlama amacıyla üçüncü kişi veya şirketlere
+                aktarılmaz. Yurt içinde yalnızca kanunen yetkili kamu kurum ve kuruluşlarının (mahkemeler, savcılıklar,
+                kolluk kuvvetleri, vergi idaresi vb.) hukuka uygun talepleri hâlinde <strong>KVKK m. 5/2-ç</strong>
+                uyarınca paylaşım yapılabilir.
+            </p>
+            <p>
+                Web sitemizin teknik altyapısı ve isteğe bağlı harici bağlantılar kapsamında yurt dışında sunucuları
+                bulunan sağlayıcılarla veri etkileşimi aşağıdaki şekilde gerçekleşir:
             </p>
             <ul>
                 <li>
-                    <strong>Cloudflare (ziyaret istatistiği):</strong> Sitemizde çerez kullanmadan ziyaretçi trafiği
-                    ve sayfa performansı ölçen <em>Cloudflare Web Analytics</em> betiği kullanılmaktadır. Bu betik
-                    çalıştığında ziyaretçinin IP adresi ve temel tarayıcı/sayfa bilgileri yurt dışındaki
-                    Cloudflare, Inc. sunucularına iletilir.
+                    <strong>Barındırma — GitHub Pages (GitHub, Inc. / ABD):</strong> Sitemiz statik HTML dosyaları
+                    hâlinde GitHub Pages altyapısından sunulmakta olup sayfa erişim kayıtları (IP adresi dâhil) bu
+                    altyapıda işlenmektedir.
                 </li>
                 <li>
-                    <strong>Google Haritalar (Google LLC):</strong> Konum bölümünde gömülü Google Maps haritasının
-                    görüntülenmesi sırasında teknik bağlantı bilgileriniz Google LLC sunucularına iletilir ve Google
-                    tarafından kendi gizlilik politikası kapsamında çerezler kullanılabilir.
+                    <strong>Ziyaret İstatistiği — Cloudflare Web Analytics (Cloudflare, Inc. / ABD):</strong>
+                    Çerez kullanmadan trafik ve sayfa performansı ölçer; çalışma sırasında ziyaretçinin teknik bağlantı
+                    bilgileri Cloudflare sunucularına iletilir.
                 </li>
                 <li>
-                    <strong>Yazı Tipi ve İkon CDN Hizmetleri (Google Fonts, unpkg):</strong> Sayfa tipografisi ve
-                    ikonlarının yüklenmesi sırasında tarayıcınız ilgili içerik dağıtım sunucularına teknik istek gönderir.
+                    <strong>Google Haritalar (Google LLC / ABD — Yalnızca Onayınızla):</strong> Konum bölümündeki
+                    gömülü harita <strong>varsayılan olarak kapalıdır</strong>. Yalnızca <em>"Haritayı Yükle"</em>
+                    butonuna tıkladığınızda veya harici <em>"Yol Tarifi Al"</em> bağlantısını açtığınızda tarayıcınız
+                    Google LLC sunucularına bağlanır.
                 </li>
                 <li>
-                    <strong>Barındırma (GitHub Pages):</strong> Web sitesi statik olarak GitHub Pages altyapısı
-                    üzerinden sunulmakta olup temel sunucu erişim kayıtları bu altyapıda işlenmektedir.
+                    <strong>WhatsApp İletişimi (Meta Platforms, Inc. — Yalnızca Tercihinizle):</strong> Bizimle
+                    WhatsApp üzerinden yazışmayı seçmeniz hâlinde paylaştığınız mesaj ve telefon bilgileri yurt
+                    dışındaki WhatsApp/Meta sunucuları üzerinden işlenir. Yurt dışı iletişim altyapısını kullanmak
+                    istemiyorsanız doğrudan yurt içi telefon hattımız (<a href="tel:+905412377507">+90 541 237 75 07</a>)
+                    üzerinden bize ulaşabilirsiniz.
                 </li>
             </ul>
 
-            <h2>3. Telefon ve WhatsApp İletişimleri</h2>
+            <h2>4. Çerez (Cookie) Politikası</h2>
+            <div class="legal-callout">
+                <strong>Sitemiz varsayılan olarak çerezsiz çalışır.</strong> Web sitemiz herhangi bir birinci taraf
+                çerez, reklam çerezi veya kullanıcı takip/profilleme çerezi kullanmamaktadır.
+            </div>
+            <ul>
+                <li>
+                    <strong>Cloudflare Web Analytics:</strong> Ziyaret ölçümü sırasında cihazınıza çerez (cookie),
+                    <code>localStorage</code> veya reklam kimliği yerleştirmez.
+                </li>
+                <li>
+                    <strong>Google Haritalar (Tıkla-Yükle Koruması):</strong> Gömülü Google Harita bileşeni
+                    KVKK Çerez Uygulamaları Rehberi uyarınca varsayılan olarak engellenmiştir. Siz açıkça
+                    <em>"Haritayı Yükle"</em> butonuna tıklamadığınız sürece Google sunucularına istek gönderilmez
+                    ve cihazınıza Google çerezi bırakılmaz. Haritayı yüklemeyi seçmeniz hâlinde Google LLC kendi
+                    gizlilik ve çerez politikası kapsamında çerez kullanabilir.
+                </li>
+            </ul>
+
+            <h2>5. Kişisel Verilerin Saklanma Süresi ve İmhası</h2>
             <p>
-                Sitemizdeki telefon veya WhatsApp bağlantıları aracılığıyla bizimle iletişime geçmeniz halinde
-                paylaştığınız ad, telefon numarası ve araç/servis talebi bilgileri yalnızca talebinizi yanıtlamak
-                ve randevu/servis hizmetini sunmak amacıyla kullanılır.
+                Web sitemiz üzerinden herhangi bir kullanıcı veri tabanı tutulmamaktadır. Telefon veya WhatsApp
+                üzerinden paylaştığınız randevu ve araç bakım talep kayıtları yalnızca talebinizin karşılanması,
+                servis/garanti takibi ve ilgili mevzuattan (6098 sayılı Türk Borçlar Kanunu, 213 sayılı Vergi Usul
+                Kanunu vb.) doğan yasal zamanaşımı ve muhafaza süreleri boyunca saklanır; işleme amacı ortadan kalkan
+                veriler KVKK'nın 7. maddesi uyarınca silinir veya yok edilir.
             </p>
 
-            <h2>4. Çerez Politikası</h2>
+            <h2>6. KVKK Madde 11 Kapsamındaki Haklarınız ve Başvuru Usulü</h2>
+            <p>KVKK'nın 11. maddesi uyarınca veri sorumlusuna başvurarak aşağıdaki haklarınızı kullanabilirsiniz:</p>
+            <ul>
+                <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
+                <li>Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme,</li>
+                <li>Kişisel verilerinizin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+                <li>Yurt içinde veya yurt dışında kişisel verilerinizin aktarıldığı üçüncü kişileri bilme,</li>
+                <li>Kişisel verilerinizin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,</li>
+                <li>KVKK'nın 7. maddesinde öngörülen şartlar çerçevesinde kişisel verilerinizin silinmesini veya yok edilmesini isteme,</li>
+                <li>Düzeltme, silme veya yok etme işlemlerinin, kişisel verilerinizin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+                <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
+                <li>Kişisel verilerinizin kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme.</li>
+            </ul>
             <p>
-                Web sitemiz doğrudan reklam veya kullanıcı profilleme amaçlı takip çerezi kullanmamaktadır.
-                Ziyaret istatistiği için kullanılan <strong>Cloudflare Web Analytics</strong> çerezsiz çalışır.
-                Yalnızca gömülü Google Haritalar bileşeni gibi üçüncü taraf içerikler cihazınıza ilgili sağlayıcının
-                çerezlerini bırakabilir. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman engelleyebilir veya silebilirsiniz.
+                <strong>Başvuru Yöntemi:</strong> <em>Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ</em>'in
+                5. maddesi uyarınca; ad-soyad, imza, T.C. kimlik numarası (yabancılar için uyruk ve pasaport/kimlik
+                numarası), tebligata esas yerleşim yeri veya iş yeri adresi, varsa bildirime esas e-posta adresi,
+                telefon numarası ve talep konusunu içeren yazılı başvurunuzu <strong>M. Akif Mah., Adnan Menderes Blv.
+                No:79 81A/81B, 15300 Bucak / Burdur</strong> adresimize kimlik teyidi ile <strong>bizzat</strong> veya
+                <strong>noter kanalıyla</strong> iletebilirsiniz.
             </p>
-
-            <h2>5. KVKK Madde 11 Kapsamındaki Haklarınız</h2>
             <p>
-                KVKK'nın 11. maddesi uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi
-                talep etme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik/yanlış işlenmişse
-                düzeltilmesini ve şartları oluştuğunda silinmesini talep etme haklarına sahipsiniz. Talepleriniz için
-                yukarıdaki iletişim kanallarından bize ulaşabilirsiniz.
+                Başvurularınız, talebin niteliğine göre <strong>en kısa sürede ve en geç 30 (otuz) gün içinde
+                ücretsiz</strong> olarak sonuçlandırılır. İşlemin ayrıca bir maliyet gerektirmesi hâlinde Kişisel
+                Verileri Koruma Kurulu tarafından belirlenen tarifedeki ücret talep edilebilir.
             </p>
         </div>
     </main>

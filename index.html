@@ -281,18 +281,13 @@
     }
     </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <!-- Phosphor Icons (Version Locked) -->
-    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+    <!-- Self-Hosted Fonts & Phosphor Icons (Zero external CDN IP transfer) -->
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/vendor/phosphor/regular/style.css">
+    <link rel="stylesheet" href="assets/vendor/phosphor/fill/style.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 
 <body>
@@ -633,12 +628,29 @@
 
             <div class="location-content">
                 <div class="map-container">
-                    <iframe
-                        title="Emre Otomotiv Bucak Google Harita Konumu"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1590.2201995878345!2d30.56334!3d37.465293!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c44188ef071cab%3A0x5f1bb9a3e8b424ae!2sEmre%20Otomotiv%20Yedek%20Par%C3%A7a%20Castrol%20Yetkili%20Bayii!5e0!3m2!1str!2str!4v1714000000000!5m2!1str!2str"
-                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <div class="map-consent" id="mapConsent"
+                        data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1590.2201995878345!2d30.56334!3d37.465293!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c44188ef071cab%3A0x5f1bb9a3e8b424ae!2sEmre%20Otomotiv%20Yedek%20Par%C3%A7a%20Castrol%20Yetkili%20Bayii!5e0!3m2!1str!2str!4v1714000000000!5m2!1str!2str">
+                        <div class="map-consent-icon" aria-hidden="true">
+                            <i class="ph-fill ph-map-pin"></i>
+                        </div>
+                        <h3>Emre Otomotiv — Bucak / Burdur</h3>
+                        <p class="map-consent-address">M. Akif Mah., Adnan Menderes Blv. No:79 81A/81B</p>
+                        <p class="map-consent-notice">
+                            Gizliliğinizi korumak için etkileşimli Google Haritası varsayılan olarak kapalıdır.
+                            Haritayı yüklediğinizde tarayıcınız yurt dışındaki <strong>Google LLC</strong> sunucularına
+                            bağlanır (IP adresi aktarımı) ve Google çerezleri kullanılabilir. Detaylar için
+                            <a href="gizlilik.html">KVKK Aydınlatma Metni</a>'ni inceleyebilirsiniz.
+                        </p>
+                        <div class="map-consent-actions">
+                            <button type="button" class="btn btn-primary" id="loadMapBtn">
+                                <i class="ph-fill ph-map-pin"></i> Haritayı Yükle
+                            </button>
+                            <a href="https://maps.app.goo.gl/rxxzNbc2RNMhYvb2A" target="_blank"
+                                rel="noopener noreferrer" class="btn btn-map-outline">
+                                <i class="ph-fill ph-navigation-arrow"></i> Google Haritalar'da Aç
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="contact-info">
@@ -735,7 +747,7 @@
     </a>
 
     <!-- JavaScript -->
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js?v=2"></script>
 
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c65f13f9e14f453b8a07a4732e0a4a99"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
